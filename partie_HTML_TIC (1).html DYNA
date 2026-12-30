@@ -4,68 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TIC Final Project</title>
-    <style>
-/* Style général de la page */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f6fc;
-    color: #222222;
-    margin: 0;
-}
-
-/* Titre et pied de page */
-header, footer {
-    background-color: #1f4e8c;
-    color: white;
-    text-align: center;
-    padding: 15px;
-}
-
-/* Menu */
-nav {
-    background-color: #dbe7f7;
-    text-align: center;
-    padding: 10px;
-}
-
-nav a {
-    color: #1f4e8c;
-    text-decoration: none;
-    margin: 0 10px;
-}
-
-/* Les parties du résumé */
-section {
-    background-color: white;
-    max-width: 800px;
-    margin: 20px auto;
-    padding: 20px;
-}
-
-h2 {
-    color: #1f4e8c;
-}
-
-/* Tableau */
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    border: 1px solid #999999;
-    padding: 8px;
-}
-
-th {
-    background-color: #dbe7f7;
-}
-
-/* Photo */
-img {
-    width: 100%;
-}
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -274,3 +213,4 @@ img {
 
 </body>
 </html>
+

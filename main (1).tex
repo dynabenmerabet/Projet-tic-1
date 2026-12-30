@@ -1,0 +1,393 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{mathptmx}            % Times font, like the Word file
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}                % blue corners of the cover
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Settings ----------
+\definecolor{usthb}{RGB}{47,85,151}
+\graphicspath{{images/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Titles: "1. Title" without the word "Chapter"
+\titleclass{\chapter}{straight}   % no new page before each title
+\titleformat{\chapter}{\LARGE\bfseries\color{usthb}}{\thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{18pt}{10pt}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+\begin{document}
+
+% ================= COVER PAGE =================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[usthb] (current page.north east) -- ++(-6,0) -- ++(6,-4.5) -- cycle;
+  \fill[usthb] (current page.south west) -- ++(6,0) -- ++(-6,4.5) -- cycle;
+  \draw[usthb,line width=2pt]
+    ([shift={(8mm,8mm)}]current page.south west) rectangle
+    ([shift={(-8mm,-8mm)}]current page.north east);
+\end{tikzpicture}
+
+\begin{minipage}{0.25\textwidth}
+  \includegraphics[width=\linewidth]{logo}
+\end{minipage}\hfill
+\begin{minipage}{0.65\textwidth}
+  \centering\bfseries
+  UNIVERSITY OF SCIENCE\\ AND TECHNOLOGY\\ HOUARI BOUMEDIENE\\[4pt]
+  \small USTHB -- BAB EZZOUAR, ALGIERS
+\end{minipage}
+
+\begin{center}
+  \vspace{0.8cm}
+  {\Huge\bfseries\color{usthb} FINAL PROJECT}\\[10pt]
+  \color{usthb}\rule{0.75\textwidth}{0.5pt}\\[4pt]
+  {\large\itshape INFORMATION AND COMMUNICATION TECHNOLOGY}\\[2pt]
+  \rule{0.75\textwidth}{0.5pt}\\[0.8cm]
+  \includegraphics[width=\textwidth]{cover}
+\end{center}
+
+\vspace{0.5cm}
+\textbf{\underline{Prepared by:}}
+\begin{itemize}
+  \item \textbf{Frouda Sara}
+  \item \textbf{Chettouh Lyna}
+  \item \textbf{Benmerabet Dyna}
+\end{itemize}
+
+\hspace*{0.35\textwidth}\begin{minipage}{0.4\textwidth}
+  \textbf{\underline{Supervised by:}}\\
+  \textbf{Redouane Bouchekir}
+\end{minipage}
+
+\vfill
+\begin{flushright}
+  \textbf{\underline{\LaTeX{} Report Prepared by:}}\\
+  \textbf{YOUR NAME}              % <-- write your name here
+\end{flushright}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+% ================= INTRODUCTION =================
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+
+\section*{Importance of ICT in Modern Society}
+\addcontentsline{toc}{section}{Importance of ICT in Modern Society}
+ICT has become the backbone of global connectivity, driving innovation,
+increasing productivity, and enabling seamless communication. Its integration
+into businesses, education, healthcare, and governance has led to
+transformative changes worldwide.
+
+\section*{Definition of ICT}
+\addcontentsline{toc}{section}{Definition of ICT}
+Information and Communication Technologies (ICT) encompass all technologies
+that facilitate the access, storage, transmission, and manipulation of
+information. This broad field includes tools such as computers, the internet,
+telecommunications, and digital platforms, enabling the flow of information
+across diverse channels.
+
+\section*{Objectives}
+\addcontentsline{toc}{section}{Objectives}
+\begin{enumerate}
+  \item To explore the history and evolution of ICT.
+  \item To identify its main components and applications.
+  \item To discover technologies related to ICT, such as Google services,
+        Microsoft tools, Git, and GitHub.
+  \item To examine the benefits and risks of ICT in modern society.
+  \item To explore the future prospects and developments of ICT.
+\end{enumerate}
+
+% ================= 1. HISTORY =================
+\chapter{History and Evolution of ICT}
+
+\section{Early Computing (1940s--1960s)}
+The development of electronic computers marked an important beginning of modern
+ICT. Early computers were mainly used for calculations, data processing, and
+storing information.
+
+\section{The Development of Communication Networks (1970s--1980s)}
+The emergence of computer networks allowed computers to exchange information.
+The development of the Internet created new possibilities for global
+communication.
+
+\section{The Emergence of the World Wide Web (1990s)}
+The creation of the World Wide Web in 1989 made information more accessible
+through websites and web browsers, transforming the way people used the
+Internet.
+
+\section{The Digital and Mobile Era (2000s--2010s)}
+The spread of smartphones, social networks, and cloud computing made
+communication faster and allowed people to access information and services from
+almost anywhere.
+
+\section{The Modern ICT Era (2020s--Present)}
+Artificial intelligence, advanced cloud services, and smart technologies are
+transforming many fields, including education, healthcare, business, and
+communication.
+
+\section{Historical Timeline of ICT}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+  \hline
+  \textbf{Year} & \textbf{ICT Milestone} & \textbf{Impact} \\ \hline
+  1940--1960    & Early Computers                & Data processing \\
+  1970--1980    & Computer networks              & Information exchange \\
+  1990          & World Wide Web                 & Easy access to information \\
+  2000          & Social networks                & Interactive communication \\
+  2010          & Smartphones and cloud computing & Mobile access and online storage \\
+  2020--present & Artificial Intelligence        & Automation and smart services \\ \hline
+\end{tabular}
+\end{center}
+
+% ================= 2. COMPONENTS =================
+\chapter{Main Components of ICT}
+
+\section{Hardware}
+Hardware refers to the physical parts of ICT systems. It includes:
+\begin{itemize}
+  \item \textbf{Computer Components:} CPU, RAM, Motherboard, and GPU.
+  \item \textbf{Storage Devices:} HDD, SSD, USB Flash Drive, and Memory Card.
+  \item \textbf{Input and Output Devices:} Keyboard, Mouse, Scanner, Monitor,
+        Printer, and Speakers.
+\end{itemize}
+
+\section{Software}
+Software consists of programs and applications that control devices and perform
+different tasks. It includes:
+\begin{itemize}
+  \item \textbf{System Software:} Windows and Linux.
+  \item \textbf{Application Software:} Microsoft Word, Google Chrome, and Adobe
+        Photoshop.
+  \item \textbf{Programming Software:} Visual Studio Code, Python, and Compilers.
+\end{itemize}
+
+\section{Networks and Services}
+Networks connect devices and enable information exchange, while ICT services
+provide digital communication and online tools. They include:
+\begin{itemize}
+  \item \textbf{Network Types:} LAN, MAN, and WAN.
+  \item \textbf{Network Devices:} Router, Switch, Modem, and Access Point.
+  \item \textbf{ICT Services:} Gmail (Email), Google Drive and OneDrive (Cloud
+        Storage), Google Meet and Microsoft Teams (Communication), and Google
+        Search (Web Service).
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.65\textwidth]{components}
+\end{center}
+
+% ================= 3. APPLICATIONS =================
+\chapter{Examples of ICT Applications}
+ICT is used in many fields of modern life. Its main applications include:
+\begin{enumerate}
+  \item \textbf{Education:} Online learning, digital classrooms, and
+        educational platforms.
+  \item \textbf{Healthcare:} Electronic medical records, online consultations,
+        and medical equipment.
+  \item \textbf{Business and Commerce:} Online shopping, digital payments, and
+        business management.
+  \item \textbf{Communication:} Emails, instant messaging, and video
+        conferences.
+  \item \textbf{Transportation:} GPS navigation, traffic management, and online
+        booking.
+  \item \textbf{Entertainment:} Online games, music, movies, and digital media.
+\end{enumerate}
+
+\begin{center}
+  \includegraphics[width=0.75\textwidth]{applications}
+\end{center}
+
+% ================= 4. TECHNOLOGIES =================
+\chapter{Technologies Related to ICT}
+
+\section{Google Services}
+\textbf{a) What is it?}\\
+A collection of online services provided by Google to facilitate communication,
+collaboration, and information management.
+\begin{itemize}
+  \item \textbf{Gmail:} Sending and receiving emails.
+  \item \textbf{Google Drive:} Storing and sharing files.
+  \item \textbf{Google Docs:} Creating and editing documents.
+  \item \textbf{Google Meet:} Holding online meetings.
+  \item \textbf{Google Forms:} Creating surveys and quizzes.
+  \item \textbf{Google Classroom:} A platform for educators to manage learning
+        resources and communication with students.
+  \item \textbf{Google Analytics:} A tool for website traffic and performance
+        analysis.
+\end{itemize}
+\begin{center}
+  \includegraphics[width=0.4\textwidth]{google}
+\end{center}
+
+\section{Microsoft Tools}
+\textbf{a) What is it?}\\
+A collection of software tools developed by Microsoft to help users create
+documents, organize data, make presentations, and communicate.
+
+\textbf{Microsoft Office Suite:} Includes Word, Excel, PowerPoint, and Outlook
+for productivity tasks.
+\begin{itemize}
+  \item \textbf{Microsoft Word:} A word processing application for creating and
+        editing text documents.
+  \item \textbf{Microsoft Excel:} A spreadsheet program used for data analysis,
+        calculation, and visualization.
+  \item \textbf{Microsoft PowerPoint:} A tool for creating and delivering
+        multimedia presentations.
+  \item \textbf{Microsoft Teams:} A collaboration platform with chat, video
+        meetings, and file sharing.
+  \item \textbf{OneDrive:} Cloud storage integrated with Windows and Microsoft
+        Office.
+  \item \textbf{Azure:} A cloud computing service offering virtual machines, AI,
+        data analytics, and more.
+  \item \textbf{Visual Studio:} An integrated development environment (IDE) for
+        software development.
+  \item \textbf{Power BI:} A business analytics tool for interactive data
+        visualization and business intelligence.
+\end{itemize}
+\begin{center}
+  \includegraphics[width=0.55\textwidth]{microsoft}
+\end{center}
+
+\section{Git}
+\textbf{a) What is it?}\\
+A distributed version control system used to track changes in source code during
+software development.
+
+\textbf{b) Features:}
+\begin{itemize}
+  \item Enables collaboration among developers.
+  \item Tracks the history of changes.
+  \item Supports branching and merging of code.
+  \item Works locally, making it fast and efficient.
+\end{itemize}
+
+\section{GitHub}
+\textbf{a) What is it?}\\
+A web-based platform for hosting and managing software projects using Git.
+
+\textbf{b) Features:}
+\begin{itemize}
+  \item Repository hosting for code.
+  \item Collaboration through pull requests and code reviews.
+  \item GitHub Actions for automation.
+  \item Project management using Issues and Projects.
+  \item Supports open-source development.
+  \item Allows developers to share projects and contribute to others.
+\end{itemize}
+\begin{center}
+  \includegraphics[width=0.55\textwidth]{git}
+\end{center}
+
+\section{Cloud Computing}
+\begin{minipage}[t]{0.56\textwidth}
+\setlength{\parskip}{6pt}
+\vspace{0pt}
+\textbf{a) What is it?}\\
+A technology that provides computing services, such as storage and software,
+over the Internet.
+
+\textbf{b) Features:}
+\begin{itemize}
+  \item Online data storage.
+  \item Access to files from different devices.
+  \item Sharing resources and information.
+  \item Access to applications through the Internet.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\vspace{0pt}
+\includegraphics[width=\linewidth]{cloud}
+\end{minipage}
+
+% ================= 5. BENEFITS =================
+\chapter{Benefits of ICT}
+ICT offers many advantages in our daily lives:
+\begin{itemize}
+  \item \textbf{Fast Communication:} It allows people to communicate easily
+        through emails, social media, and video calls.
+  \item \textbf{Access to Information:} It helps users find information quickly
+        through the Internet and digital resources.
+  \item \textbf{Education:} It supports online learning and provides access to
+        digital courses and educational platforms.
+  \item \textbf{Productivity:} It saves time and makes work easier through
+        digital tools and applications.
+  \item \textbf{Data Storage:} It allows users to store, organize, and share
+        large amounts of information.
+\end{itemize}
+
+% ================= 6. CHALLENGES =================
+\chapter{Challenges and Limitations}
+\begin{itemize}
+  \item \textbf{Security Risks:} Computers and networks may be exposed to
+        viruses, hacking, and cyberattacks.
+  \item \textbf{Privacy Problems:} Personal information can be collected or used
+        without users' permission.
+  \item \textbf{High Costs:} Computers, software, and maintenance can be
+        expensive.
+  \item \textbf{Digital Divide:} Some people cannot access modern technology
+        because of poor Internet connections or limited resources.
+  \item \textbf{Technical Problems:} Hardware failures and network interruptions
+        can affect daily activities.
+  \item \textbf{Dependence on Technology:} Excessive use of digital devices may
+        reduce direct social interaction.
+\end{itemize}
+\begin{center}
+  \includegraphics[width=0.95\textwidth]{benefits}
+\end{center}
+
+% ================= 7. FUTURE =================
+\chapter{Future Evolution of ICT}
+ICT is expected to develop further through new technologies:
+\begin{itemize}
+  \item \textbf{Artificial Intelligence (AI):} It will help machines perform
+        tasks, analyze data, and make work more efficient.
+  \item \textbf{5G and 6G:} These networks will provide faster Internet speeds
+        and improve communication.
+  \item \textbf{Internet of Things (IoT):} More devices will connect to the
+        Internet, creating smart homes and cities.
+  \item \textbf{Cloud Computing:} It will improve online data storage and allow
+        users to access their files from anywhere.
+  \item \textbf{Virtual Reality (VR):} It will offer new experiences in
+        education, training, and entertainment.
+\end{itemize}
+\begin{center}
+  \includegraphics[width=0.9\textwidth]{future}
+\end{center}
+
+% ================= CONCLUSION =================
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+ICT has become an important part of modern society. It makes communication
+easier, improves education, and supports different activities. Although it has
+some risks and limitations, its future development will bring new opportunities
+and improve our daily lives.
+
+% ================= REFERENCES =================
+\section*{References}
+\addcontentsline{toc}{chapter}{References}
+\begin{enumerate}
+  \item International Telecommunication Union (ITU).
+  \item Organisation for Economic Co-operation and Development (OECD).
+  \item Gartner Reports.
+  \item Official Websites of Leading ICT Companies.
+  \item Research Articles and White Papers on ICT Trends.
+\end{enumerate}
+
+\end{document}
